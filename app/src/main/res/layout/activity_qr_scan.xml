@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#111111">
+
+    <!-- 1. عارض الكاميرا الحقيقي من مكتبة ZXing (يملأ الشاشة في الخلفية) -->
+    <com.journeyapps.barcodescanner.CompoundBarcodeView
+        android:id="@+id/barcodeScannerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 2. طبقة العناصر الإرشادية والأزرار (تظهر فوق الكاميرا) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="مسح رمز QR"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="30dp" />
+
+        <!-- إطار إرشادي شفاف لتوجيه المستخدم أين يضع الكود -->
+        <View
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:background="@drawable/scanner_frame_border"
+            android:layout_marginBottom="30dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="وجه الكاميرا نحو رمز QR الظاهر\nعلى جهاز الكمبيوتر"
+            android:textColor="#CCCCCC"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginBottom="40dp" />
+
+        <!-- زر الإدخال اليدوي (الخيار الاحتياطي) -->
+        <Button
+            android:id="@+id/btnManualInput"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="إدخال البيانات يدويًا"
+            android:textColor="#2196F3"
+            android:backgroundTint="#FFFFFF"
+            android:paddingHorizontal="24dp" />
+
+    </LinearLayout>
+
+</RelativeLayout>
